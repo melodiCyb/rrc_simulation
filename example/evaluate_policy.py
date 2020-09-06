@@ -33,7 +33,7 @@ from rrc_simulation.tasks import move_cube
 from example_pushing_training_env import ExamplePushingTrainingEnv
 from example_pushing_training_env import FlatObservationWrapper
 
-from stable_baselines import PPO2
+from stable_baselines import PPO2, A2C
 
 
 
@@ -53,6 +53,14 @@ class PPOPolicy:
 
     def predict(self, observation):
         return self.ppo_policy.predict(observation, deterministic=True)[0]
+    
+class A2CPolicy:
+
+    def __init__(self, path):
+        self.a2c_policy = A2C.load(path)
+
+    def predict(self, observation):
+        return self.a2c_policy.predict(observation, deterministic=True)[0]
 
 
 def main():
@@ -69,8 +77,17 @@ def main():
             " <goal_pose> <output_file>"
         )
         sys.exit(1)
-
+    from rrc_simulation.tasks import move_cube
+    origin = move_cube.Pose()
+    translated = move_cube.get_cube_corner_positions(
+            move_cube.Pose([1, 2, 3], [0, 0, 0, 1])
+        )
+    import json
     # the poses are passed as JSON strings, so they need to be converted first
+    initial_pose_json = json.dumps({'position': [0.10256764, 0.05545038, 0.0325 ],
+'orientation': [0, 0, 0, 1]})
+    goal_pose_json = json.dumps({'position': [-0.04764455, -0.11387458, 0.0325 ],
+'orientation': [ 0. , 0. , -0.44679701, 0.89463536]})
     initial_pose = move_cube.Pose.from_json(initial_pose_json)
     goal_pose = move_cube.Pose.from_json(goal_pose_json)
 
@@ -98,10 +115,12 @@ def main():
         env = FlatObservationWrapper(env)
 
         # we load the trained policy
-        policy_path = os.path.join(
-            "./training_checkpoints", "model_78000000_steps"
-        )
-        policy = PPOPolicy(policy_path)
+        ## policy_path = os.path.join(
+          #  "./training_checkpoints", "model_78000000_steps"
+        #)
+        #policy = PPOPolicy(policy_path)
+        policy_path = os.path.join("./A2C", "model_700_steps")
+        policy = A2CPolicy(policy_path)
 
     else:
         env = gym.make(

@@ -1,0 +1,10 @@
+Accumulated reward Difficulty level 1: 56.06886587682288
+
+---------------------------------
+| explained_variance | -0.00565 |
+| fps                | 60       |
+| nupdates           | 1        |
+| policy_entropy     | 12.8     |
+| total_timesteps    | 120      |
+| value_loss         | 3.89e+03 |
+---------------------------------
