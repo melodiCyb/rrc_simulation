@@ -1,4 +1,11 @@
 ## How to run
+### TODOS:
+* Check sample pre-trained model's performance and test it over 4 tasks
+* Check parameters in the paper
+* Grid search on the model with alternative parameters
+* If improved report the result
+* Test with alternative 2 more models and any other model different then baselines. (Such as https://github.com/andyzeng/visual-pushing-grasping)
+
 
 * Training
 
