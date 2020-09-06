@@ -6,28 +6,28 @@
       
   This will create checkpoint files and will return the following in the end:
   
-  ---------------------------------
-| explained_variance | -0.00565 |
-| fps                | 60       |
-| nupdates           | 1        |
-| policy_entropy     | 12.8     |
-| total_timesteps    | 120      |
-| value_loss         | 3.89e+03 |
----------------------------------
+        ---------------------------------
+      | explained_variance | -0.00565 |
+      | fps                | 60       |
+      | nupdates           | 1        |
+      | policy_entropy     | 12.8     |
+      | total_timesteps    | 120      |
+      | value_loss         | 3.89e+03 |
+      ---------------------------------
 
 * See in action: (Check this warning: Loading a model without an environment, this model cannot be trained until it has a valid environment.)
 
-    python view_pushing_a2c.py
+      python view_pushing_a2c.py
     
   This starts the simulation and actions. It returns something like following in the end:
   
-  Version = 4.1 INTEL-12.10.22
-  Vendor = Intel Inc.
-  Renderer = Intel(R) HD Graphics 6000
-  b3Printf: Selected demo: Physics Server
-  startThreads creating 1 threads.
-  starting thread 0
-  started thread 0 
+        Version = 4.1 INTEL-12.10.22
+        Vendor = Intel Inc.
+        Renderer = Intel(R) HD Graphics 6000
+        b3Printf: Selected demo: Physics Server
+        startThreads creating 1 threads.
+        starting thread 0
+        started thread 0 
 
 * Evaluation
 
