@@ -41,3 +41,7 @@
       python evaluate_policy.py --initial_pose --goal_pose output.txt
  
  This will return Accumulated reward for the set task/difficulty level. (Different policies may be used for different tasks.)
+ 
+ Sample training data evaluation (trained for pushing): 
+ * accumulated reward for pushing: 229
+ * for level 2: Accumulated reward: -1126
