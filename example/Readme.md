@@ -42,6 +42,9 @@
  
  This will return Accumulated reward for the set task/difficulty level. (Different policies may be used for different tasks.)
  
- Sample training data evaluation (trained for pushing): 
+ Sample training data evaluation (trained for pushing):  RRC's model?
  * accumulated reward for pushing: 229
  * for level 2: Accumulated reward: -1126
+ 
+ 800 000 version:
+ * accumulated reward level 1: 108.215
