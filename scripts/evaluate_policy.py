@@ -74,7 +74,10 @@ def main():
 
     # TODO: Replace this with your model
     # Note: You may also use a different policy for each difficulty level (difficulty)
-    policy = RandomPolicy(env.action_space)
+    #policy = RandomPolicy(env.action_space)
+    policy_path = os.path.join("./A2C", "model_700_steps")
+    policy = A2CPolicy(policy_path)
+    
 
     # Execute one episode.  Make sure that the number of simulation steps
     # matches with the episode length of the task.  When using the default Gym
