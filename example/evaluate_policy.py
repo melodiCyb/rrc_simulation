@@ -122,7 +122,15 @@ def main():
         policy_path = os.path.join("./A2C", "model_700_steps")
         policy = A2CPolicy(policy_path)
 
-    else:
+    elif difficulty == 2:
+        env = gym.make(
+            "rrc_simulation.gym_wrapper:real_robot_challenge_phase_1-v1",
+            initializer=initializer,
+            action_type=cube_env.ActionType.POSITION,
+            visualization=False,
+        )
+        policy = RandomPolicy(env.action_space)
+   else:
         env = gym.make(
             "rrc_simulation.gym_wrapper:real_robot_challenge_phase_1-v1",
             initializer=initializer,
