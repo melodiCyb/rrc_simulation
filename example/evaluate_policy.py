@@ -88,6 +88,9 @@ def main():
 'orientation': [0, 0, 0, 1]})
     goal_pose_json = json.dumps({'position': [-0.04764455, -0.11387458, 0.0325 ],
 'orientation': [ 0. , 0. , -0.44679701, 0.89463536]})
+    # Task 2 goal pose
+    goal_pose_json = json.dumps({'position': [0.0, 0.0, 0.0825 ],
+'orientation': [0, 0, 0, 1]})
     initial_pose = move_cube.Pose.from_json(initial_pose_json)
     goal_pose = move_cube.Pose.from_json(goal_pose_json)
 
@@ -115,11 +118,13 @@ def main():
         env = FlatObservationWrapper(env)
 
         # we load the trained policy
-        ## policy_path = os.path.join(
-          #  "./training_checkpoints", "model_78000000_steps"
+        policy_path = "/Users/melodi/rrc_simulation/example/A2C/model_780000_steps.zip"
+        #policy_path = "/Users/melodi/rrc_simulation/example/training_checkpoints/model_78000000_steps.zip"
+        #policy_path = os.path.join(
+        #    "./training_checkpoints", "model_78000000_steps"
         #)
         #policy = PPOPolicy(policy_path)
-        policy_path = os.path.join("./A2C", "model_700_steps")
+        #policy_path = os.path.join("./A2C", "model_700_steps")
         policy = A2CPolicy(policy_path)
 
     elif difficulty == 2:

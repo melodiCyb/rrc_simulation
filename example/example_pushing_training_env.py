@@ -34,8 +34,8 @@ class FlatObservationWrapper(gym.ObservationWrapper):
         observation = np.concatenate(observation)
         return observation
 
-
-class ExamplePushingTrainingEnv(gym.Env):
+#class ExamplePushingTrainingEnv(gym.Env):
+class ExamplePushingTrainingEnv(gym.GoalEnv):
     """Gym environment for moving cubes with simulated TriFingerPro."""
 
     def __init__(

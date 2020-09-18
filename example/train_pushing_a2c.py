@@ -43,9 +43,9 @@ if __name__ == "__main__":
     model_path = "A2C"
     if not os.path.exists(model_path):
         os.makedirs(model_path)
-    total_time_steps = 800
+    total_time_steps = 800000
     #total_time_steps = 8
-    validate_every_timesteps = 20
+    validate_every_timesteps = 20000
     #validate_every_timesteps = 2
     #model_path = os.path.join(output_path, "training_checkpoints")
 

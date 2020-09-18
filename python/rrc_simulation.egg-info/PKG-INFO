@@ -1,0 +1,11 @@
+Metadata-Version: 1.2
+Name: rrc-simulation
+Version: 1.0.1
+Summary: pyBullet simulation for the Finger, TriFinger and related robots.
+Home-page: UNKNOWN
+Author: 
+Maintainer: Felix Widmaier
+Maintainer-email: felix.widmaier@tue.mpg.de
+License: BSD 3-Clause
+Description: UNKNOWN
+Platform: UNKNOWN

@@ -34,8 +34,10 @@ if __name__ == "__main__":
     args = vars(parser.parse_args())
     output_path = str(args["output_path"])
 
-    total_time_steps = 80000000
-    validate_every_timesteps = 2000000
+    #total_time_steps = 80000000
+    total_time_steps = 8
+    #validate_every_timesteps = 2000000
+    validate_every_timesteps = 2
     model_path = os.path.join(output_path, "training_checkpoints")
 
     os.makedirs(model_path)
