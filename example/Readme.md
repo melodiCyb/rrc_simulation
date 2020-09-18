@@ -1,5 +1,14 @@
+## first task
+push
+
+num_fingers = 1
+
 ## second task
 Lifting to a certain height (yani cube başlangıçta 0 0 0 da bu da kolaya benziyor)
+
+num_fingers = 2 veya 3
+
+önce sadece olduğu yerden yukarı train yani random x,y,z var ve goal x,y, z+1 mesela
 
 ## How to run
 ### TODOS:
