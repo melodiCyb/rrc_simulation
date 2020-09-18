@@ -23,12 +23,11 @@ is written to the specified file.  This log file is crucial as it is used to
 evaluate the actual performance of the policy.
 """
 import sys
-
 import gym
-
 from rrc_simulation.gym_wrapper.envs import cube_env
 from rrc_simulation.tasks import move_cube
-
+from stable_baselines import A2C
+from scripts.training_env import TrainingEnv, FlatObservationWrapper
 
 class RandomPolicy:
     """Dummy policy which uses random actions."""
@@ -39,13 +38,32 @@ class RandomPolicy:
     def predict(self, observation):
         return self.action_space.sample()
 
+class A2CPolicy:
+
+    def __init__(self, path):
+        self.a2c_policy = A2C.load(path)
+
+    def predict(self, observation):
+        return self.a2c_policy.predict(observation, deterministic=True)[0]
 
 def main():
     try:
         difficulty = int(sys.argv[1])
-        initial_pose_json = sys.argv[2]
-        goal_pose_json = sys.argv[3]
-        output_file = sys.argv[4]
+        # for difficulty level 2:
+        # initial_pose_json = sys.argv[2]
+        initial_pose_json = move_cube.sample_goal(difficulty=difficulty)
+        # for difficulty level 2: (0, 0, 0.0825)
+        # goal_pose_json = sys.argv[3]
+        goal_pose_json = move_cube.sample_goal(difficulty=difficulty)
+        # output_file = sys.argv[4]
+        if difficulty == 1:
+            output_file = 'push_output'
+        elif difficulty == 2:
+            output_file = 'lift_output'
+        elif difficulty == 3:
+            output_file = 'lift_move_output'
+        else:
+            output_file = 'lift_move_rotate_output'
     except IndexError:
         print("Incorrect number of arguments.")
         print(
@@ -65,19 +83,67 @@ def main():
     )
 
     # TODO: Replace with your environment if you used a custom one.
-    env = gym.make(
-        "rrc_simulation.gym_wrapper:real_robot_challenge_phase_1-v1",
-        initializer=initializer,
-        action_type=cube_env.ActionType.POSITION,
-        visualization=False,
-    )
+    if difficulty == 1:
 
-    # TODO: Replace this with your model
-    # Note: You may also use a different policy for each difficulty level (difficulty)
-    #policy = RandomPolicy(env.action_space)
-    policy_path = os.path.join("./A2C", "model_700_steps")
-    policy = A2CPolicy(policy_path)
-    
+        # we create the same env as we used for training in
+        # train_pushing_ppo.py, such that action and observation space remain
+        # coherent with the policy. however, unlike during  training, we set the
+        # initialization using the initializer, since this is what's expected
+        # during evaluation. if you do not use the initializer, or modify the
+        # standard CubeEnv in any way which will affect the simulation (i.e.
+        # affect the state action trajectories), the action trajectories you
+        # compute will not make sense.
+        env = TrainingEnv(initializer=initializer,
+                                        frameskip=3,
+                                        visualization=False)
+        env = FlatObservationWrapper(env)
+
+        # we load the trained policy
+        policy_path = "./A2C_push/model_780000_steps.zip"
+        policy = A2CPolicy(policy_path)
+    elif difficulty == 2:
+
+        # we create the same env as we used for training in
+        # train_pushing_ppo.py, such that action and observation space remain
+        # coherent with the policy. however, unlike during  training, we set the
+        # initialization using the initializer, since this is what's expected
+        # during evaluation. if you do not use the initializer, or modify the
+        # standard CubeEnv in any way which will affect the simulation (i.e.
+        # affect the state action trajectories), the action trajectories you
+        # compute will not make sense.
+        env = TrainingEnv(initializer=initializer,
+                                        frameskip=3,
+                                        visualization=False)
+        env = FlatObservationWrapper(env)
+
+        # we load the trained policy
+        policy_path = "./A2C_lift/model_780000_steps.zip"
+        policy = A2CPolicy(policy_path)
+
+    elif difficulty == 3:
+
+        env = TrainingEnv(initializer=initializer,
+                          frameskip=3,
+                          visualization=False, action_type=cube_env.ActionType.TORQUE)
+        env = FlatObservationWrapper(env)
+        # TODO: Replace this with your model
+        policy = RandomPolicy(env.action_space)
+    elif difficulty == 4:
+        # TODO: Replace this with your model
+        # Note: You may also use a different policy for each difficulty level (difficulty)
+        # env = gym.make(
+        #     "rrc_simulation.gym_wrapper:real_robot_challenge_phase_1-v1",
+        #     initializer=initializer,
+        #     action_type=cube_env.ActionType.POSITION,
+        #     visualization=False,
+        # )
+        env = TrainingEnv(initializer=initializer,
+                          frameskip=3,
+                          visualization=False, action_type=cube_env.ActionType.TORQUE_AND_POSITION)
+        env = FlatObservationWrapper(env)
+
+        policy = RandomPolicy(env.action_space)
+
 
     # Execute one episode.  Make sure that the number of simulation steps
     # matches with the episode length of the task.  When using the default Gym
