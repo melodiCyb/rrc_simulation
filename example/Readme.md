@@ -1,3 +1,6 @@
+## second task
+Lifting to a certain height (yani cube başlangıçta 0 0 0 da bu da kolaya benziyor)
+
 ## How to run
 ### TODOS:
 * Check sample pre-trained model's performance and test it over 4 tasks
